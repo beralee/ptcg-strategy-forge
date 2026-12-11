@@ -33,14 +33,16 @@ py -3.13 -m venv .venv
 
 ## 准备提交时连接正式开发者 ID
 
-已有 API Key 时，运行 `.\forge.ps1 account login --origin https://api.ptcg.skillserver.cn`，按隐藏提示输入密钥。`.\forge.ps1 account whoami` 返回完整身份，`workspace create --account` 自动绑定。还没有账号时，再前往[开发者中心](https://ptcg.skillserver.cn/dist/developers.html)完成注册。
+离线示例不需要账号。准备提交时，尚未注册的开发者先到[开发者中心](https://ptcg.skillserver.cn/dist/developers.html)完成注册和验证。已登录可直接核对身份；刚完成验证且没有 API Key，使用邮箱或用户名登录；已有 API Key，使用密钥登录。两种方式都按[《Agent 上手任务书》第 3 节](31-AGENT-START.md#3-准备提交时接入账号由工具读取完整身份)在开发者本机的交互终端完成，不要把密码或 API Key 发到聊天里。
+
+下面的共用流程先用 `account whoami` 确认完整开发者身份，再创建正式工作区。若无法确认身份，先完成相应登录，不要继续创建。
 
 离线创建仍支持 `--author-id`；正式提交使用的 ID 必须逐字符保留完整身份，包括 `developer-` 前缀。显示名称、邮箱和密钥标签不能替代它。完整开发者 ID 较长，而 `package_id` 还有独立长度限制；正式项目请另外选择一个简短、稳定且全局唯一的包 ID，例如 `dev.myname.my-strategy`。
 
 ## 创建第一个规则工作区
 
 ```powershell
-.\forge.ps1 account login --origin https://api.ptcg.skillserver.cn
+.\forge.ps1 account whoami
 .\forge.ps1 workspace create work\my-strategy `
   --account `
   --package-id dev.myname.my-strategy `
